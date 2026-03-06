@@ -303,6 +303,27 @@
         font-size: 0.9rem;
         margin: 0;
     }
+
+    /* Microphone Pulse Animation */
+    @keyframes micPulse {
+        0% {
+            box-shadow: 0 0 0 0 rgba(59, 111, 239, 0.7), 0 0 0 0 rgba(59, 111, 239, 0.4);
+        }
+
+        70% {
+            box-shadow: 0 0 0 15px rgba(59, 111, 239, 0), 0 0 0 30px rgba(59, 111, 239, 0);
+        }
+
+        100% {
+            box-shadow: 0 0 0 0 rgba(59, 111, 239, 0), 0 0 0 0 rgba(59, 111, 239, 0);
+        }
+    }
+
+    .mic-active {
+        animation: micPulse 1.5s infinite;
+        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+        transform: scale(1.05);
+    }
 </style>
 {% endblock %}
 
@@ -406,15 +427,7 @@
                         characters</p>
 
                     <div style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; align-items: center;">
-                        <div>
-                            <label for="languageSelect"
-                                style="font-weight: 600; margin-right: 0.5rem; color: var(--hs-text-main);">Language:</label>
-                            <select id="languageSelect"
-                                style="padding: 0.5rem; border: 1px solid var(--hs-border); border-radius: var(--hs-r-md);">
-                                <option value="asl">ASL (American Sign Language)</option>
-                                <option value="isl">ISL (Indian Sign Language)</option>
-                            </select>
-                        </div>
+
                         <button type="submit" class="btn-generate">
                             <i data-lucide="zap" style="width:16px;height:16px;"></i>
                             Generate Signs
@@ -489,6 +502,10 @@
                         style="width: 100%; padding: 0.75rem; border: 1px solid var(--hs-border); border-radius: var(--hs-r-md); font-family: inherit; min-height: 80px; resize: vertical;"></textarea>
 
                     <div style="display: flex; gap: 0.75rem; margin-top: 1rem; flex-wrap: wrap;">
+                        <button type="button" id="generateSignsFromEditBtn" class="btn-generate">
+                            <i data-lucide="zap" style="width:16px;height:16px;"></i>
+                            Generate Signs
+                        </button>
                         <button type="button" id="startSpeechBtn" class="btn-generate">
                             <i data-lucide="play" style="width:16px;height:16px;"></i>
                             Start Speech
@@ -566,6 +583,11 @@
                     <div id="predictionDisplayVoice"
                         style="font-size: 1.5rem; font-weight: 800; color: var(--hs-primary); text-align: center; padding: 1rem; background: var(--hs-surface-light); border-radius: var(--hs-r-md);">
                         —
+                    </div>
+
+                    <p class="prediction-label" style="margin-top: 1.5rem;">Accumulated Text</p>
+                    <div id="accumulatedTextVoice"
+                        style="font-size: 1.25rem; font-weight: 700; color: var(--hs-primary); text-align: center; padding: 1rem; background: var(--hs-surface-light); border-radius: var(--hs-r-md); min-height: 50px;">
                     </div>
                 </div>
 
@@ -775,7 +797,7 @@
             textToSignForm.addEventListener('submit', function (e) {
                 e.preventDefault();
                 const textInput = document.getElementById('textInput').value.trim();
-                const language = document.getElementById('languageSelect').value;
+                const language = 'asl';
                 if (textInput) {
                     const outputContainer = document.getElementById('signOutputContainer');
                     if (outputContainer) {

@@ -1,43 +1,37 @@
 # HandSignify: AI-Powered Sign Language Detection
 
-HandSignify is a professional web application that uses computer vision and machine learning (MediaPipe and Random Forest) to detect and translate sign language gestures in real-time.
+HandSignify is a professional web application that uses computer vision and state-of-the-art machine learning (MediaPipe and Random Forest) to detect and translate sign language gestures in real-time. This project is specifically designed for accessibility and serves as a powerful bridge between sign language users and the hearing community.
 
 ## 🚀 Key Features
-- **Real-Time Detection**: Capture gestures via webcam with instant feedback.
-- **Academic Focused**: Designed for research and professional use-cases.
-- **Robust Authentication**: Secure user login and registration system.
-- **Clean Architecture**: Separated logic for models, scripts, and web server.
+
+- **Real-Time Detection**: Capture ASL gestures via your local webcam with instant text and speech feedback.
+- **Multi-Mode Converter**:
+  - **Sign → Text**: Translate hand signs into text in real-time.
+  - **Text → Signs**: Convert written text into ASL visual sequences.
+  - **Voice → Signs**: Use your microphone to see sign language in real-time.
+  - **Sign → Voice**: Convert detected signs directly into spoken audio.
+- **Robust Authentication**: Secure user login and registration system with OAuth support (Google, GitHub).
+- **Interactive UI**: Modern, glassmorphism-based design with smooth animations and intuitive navigation.
 
 ## 🛠️ Tech Stack
-- **Backend**: Flask (Python)
-- **Frontend**: HTML5, Vanilla CSS, JavaScript
-- **ML/CV**: OpenCV, MediaPipe, Scikit-Learn
 
-## 📁 Project Structure
-```text
-project_root/
-├── app.py              # Main Flask application entry point
-├── manage_server.py    # Server management utility
-├── server.bat          # Easy start/stop script for Windows
-├── requirements.txt    # Python dependencies
-├── .env.example        # Environment variables template
-├── models/             # Pre-trained models and data pickles
-├── scripts/            # Training, collection, and test utilities
-├── static/             # CSS, JS, and image assets
-├── templates/          # HTML templates
-└── data/               # Processed data storage
-```
+- **Backend**: Flask (Python), Flask-SocketIO
+- **Frontend**: HTML5, Vanilla CSS, JavaScript, GSAP (Animations), Lucide Icons
+- **ML/CV**: OpenCV, MediaPipe, Scikit-Learn (Random Forest)
+- **Database**: SQLAlchemy (SQLite)
 
 ## ⚙️ Setup Instructions
 
+To run this project locally, follow these steps:
+
 ### 1. Clone the Repository
 ```powershell
-git clone https://github.com/SarveshVeshi/Final-Year-Project-Diploma-in-Coud-Computing-and-Big-Data-.git
-cd Final-Year-Project-Diploma-in-Coud-Computing-and-Big-Data-
+git clone https://github.com/Vedant15-coder/Full-and-Fianl-Project-.git
+cd Full-and-Fianl-Project-
 ```
 
-### 2. Prepare Environment
-We recommend using a virtual environment:
+### 2. Create a Virtual Environment
+We recommend using a virtual environment to avoid dependency conflicts:
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\activate
@@ -49,39 +43,32 @@ pip install -r requirements.txt
 ```
 
 ### 4. Configuration
-Copy `.env.example` to `.env` and configure your settings:
-```powershell
-copy .env.example .env
-```
+Ensure you have a `.env` file in the root directory (copy `.env.example` if it exists) with your secret keys and database configuration.
 
 ## 🚀 Running the Project
 
 ### Start the Server
-Use the provided batch script for easy control:
+Run the application directly:
 ```powershell
-./server.bat start
+python app.py
 ```
-The application will be available at `http://127.0.0.1:5000`.
-
-### Stop the Server
-```powershell
-./server.bat stop
-```
-
-## 🧪 Training & Utilities
-Scripts for data collection and model training are located in the `scripts/` directory.
-
-- **Collect Data**: `python scripts/collect_imgs.py`
-- **Create Dataset**: `python scripts/create_dataset.py`
-- **Train Model**: `python scripts/train_classifier.py`
-
-## 🛠️ Troubleshooting
-- **Port Conflict**: If port 5000 is occupied, you can change it in `app.py`.
-- **MediaPipe Errors**: Ensure your camera is not being used by another application.
-- **Dependency Issues**: Run `pip install --upgrade -r requirements.txt`.
-
-## 🤝 Contributing
-Feel free to open an issue or submit a pull request if you have suggestions.
+The application will be available at `http://127.0.0.1:5001`.
 
 ---
-© 2026 HandSignify.
+
+## 📷 Camera & Real-Time Detection (Crucial)
+
+**IMPORTANT**: Because this application uses `OpenCV` to access your hardware directly, it MUST be run on a device with a connected camera.
+
+1.  **Permission**: Your browser will ask for camera permission. Ensure you allow it.
+2.  **Environment**: Ensure your hand is well-lit and clearly visible in the camera frame.
+3.  **Local Execution**: This feature performs best when run locally. If you deploy this to a cloud server (like Render or Heroku), the **Camera feature will not work** because those servers do not have webcams. To show it online, we recommend using a tunnel tool like **Ngrok**.
+
+## 🧪 Machine Learning Details
+The model is trained on standard ASL alphabets and common phrases. 
+- **Landmark Detection**: Uses MediaPipe to track 21 hand landmarks.
+- **Classification**: A Random Forest classifier (scikit-learn 1.3.0) predicts the gesture with high accuracy.
+
+---
+© 2026 Vedant - HandSignify.
+Built with ❤️ for Accessibility.
